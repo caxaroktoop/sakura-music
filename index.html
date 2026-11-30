@@ -252,7 +252,7 @@ function homeHtml(){
   if(shown.length<8)return rows();
   return '<div class="tiles">'+shown.slice(0,6).map(tile).join("")+'</div><div class="sec">'+(genre?(CH().filter(function(g){return g[0]===genre})[0]||[0,"Подборка"])[1]:"Сейчас популярно")+'</div>'+rows(6);
 }
-function setup(){return '<div class="top"><h1>Источник музыки</h1></div><div class="chips">'+srcChips()+'</div>'+(src==="itunes"?'<div class="msg">iTunes: каталог почти всех исполнителей и всех лет. Играют отрывки по 30 секунд.</div>':src==="archive"?'<div class="msg">Архив: полные записи 1910–1950-х годов из Internet Archive (джаз, блюз, эстрада). Играют целиком.</div>':src==="audius"?'<div class="msg">Audius: музыка независимых артистов. Ключ не нужен, рекламы нет.</div>':'<div class="msg">Jamendo: бесплатная лицензионная музыка. Нужен бесплатный client_id с devportal.jamendo.com.</div><input id="k" type="text" placeholder="client_id" value="'+esc(key)+'" autocapitalize="off" autocomplete="off">')+'<button class="go" data-a="save">Готово</button>'}
+function setup(){return '<div class="top"><h1>Источник музыки</h1></div><div class="chips">'+srcChips()+'</div>'+(src==="itunes"?'<div class="msg">iTunes: каталог почти всех исполнителей и всех лет. Играют отрывки по 30 секунд; если такой трек есть на Audius или Jamendo, включается полная версия.</div>':src==="archive"?'<div class="msg">Архив: полные записи 1910–1950-х годов из Internet Archive (джаз, блюз, эстрада). Играют целиком.</div>':src==="audius"?'<div class="msg">Audius: музыка независимых артистов. Ключ не нужен, рекламы нет.</div>':'<div class="msg">Jamendo: бесплатная лицензионная музыка. Нужен бесплатный client_id с devportal.jamendo.com.</div><input id="k" type="text" placeholder="client_id" value="'+esc(key)+'" autocapitalize="off" autocomplete="off">')+'<button class="go" data-a="save">Готово</button>'}
 async function load(p,render){
   var r=$("#res");
   try{var d=await api(p);if(!document.body.contains(r))return;shown=d;r.innerHTML=render()}
@@ -344,7 +344,24 @@ idbAll().then(function(rows){
   if(tab==="lib"&&!sub)go()}).catch(function(){});
 
 /* player */
+/* full versions: iTunes gives 30s previews, so look for the same song on Audius / Jamendo */
+function nrm(x){return String(x||"").toLowerCase().replace(/\(.*?\)|\[.*?\]/g,"").replace(/feat\.?.*$/,"").replace(/[^a-z0-9\u0400-\u04ff]+/g," ").trim()}
+function sameSong(t,n,a){var x=nrm(t.name),y=nrm(n);if(!x||!y||!(x===y||x.indexOf(y)>-1||y.indexOf(x)>-1))return false;
+  var ar=nrm(t.artist).split(" ").filter(function(w){return w.length>2}),h=nrm(a)+" "+y;return !ar.length||ar.some(function(w){return h.indexOf(w)>-1})}
+async function findFull(t){
+  var q=t.name+" "+(t.artist||"");
+  try{var j=await (await fetch("https://api.audius.co/v1/tracks/search?query="+encodeURIComponent(q)+"&app_name=SakuraMusic")).json();
+    var m=(j.data||[]).filter(function(r){return r.is_streamable!==false&&sameSong(t,r.title,r.user&&r.user.name)})[0];
+    if(m)return "https://api.audius.co/v1/tracks/"+m.id+"/stream?app_name=SakuraMusic"}catch(e){}
+  if(key){try{var k=await (await fetch("https://api.jamendo.com/v3.0/tracks/?"+new URLSearchParams({client_id:key,format:"json",limit:5,audioformat:"mp32",search:q}))).json();
+    var r=(k.results||[]).filter(function(x){return x.audio&&sameSong(t,x.name,x.artist_name)})[0];
+    if(r)return r.audio}catch(e){}}
+  return null}
 async function play(i){qi=i;var t=queue[qi];if(!t)return;paint();
+  if(t.preview&&!t.fullTried){t.fullTried=true;
+    var u=await Promise.race([findFull(t),new Promise(function(r){setTimeout(function(){r(null)},2500)})]);
+    if(queue[qi]!==t)return;
+    if(u){t.url=u;t.preview=false;t.full=true;paint()}}
   if(!t.url&&t.arch){au.pause();try{t.url=await resolveArch(t.arch)}catch(e){}
     if(queue[qi]!==t)return;
     if(!t.url){setTimeout(function(){if(queue[qi]===t)step(1)},400);return}}
