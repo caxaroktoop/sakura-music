@@ -20,21 +20,10 @@ jobs:
       - run: npm install
       - run: npx cap add android
       - run: npx capacitor-assets generate --android
-      - name: Keep audio playing in background
+      - name: Native media notification and background audio
         run: |
-          cat > android/app/src/main/java/com/sakura/music/MainActivity.java <<'JAVA'
-          package com.sakura.music;
-          import com.getcapacitor.BridgeActivity;
-          public class MainActivity extends BridgeActivity {
-            @Override public void onPause() {
-              super.onPause();
-              if (getBridge() != null && getBridge().getWebView() != null) {
-                getBridge().getWebView().onResume();
-                getBridge().getWebView().resumeTimers();
-              }
-            }
-          }
-          JAVA
+          cp android-src/*.java android/app/src/main/java/com/sakura/music/
+          python3 android-src/patch_manifest.py
       - run: npx cap sync android
       - run: chmod +x android/gradlew && cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
