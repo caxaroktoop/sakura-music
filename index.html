@@ -460,7 +460,7 @@ async function doAuth(kind){
     aerr="";acctOpen=false;go();
   }catch(e){
     var c=String(e.code||e.message||"");
-    aerr=/invalid|credentials/i.test(c)?"Неверная почта или пароль":/already|registered|exists/i.test(c)?"Эта почта уже зарегистрирована. Нажми «Войти»":/rate|limit/i.test(c)?"Слишком много попыток, подожди минуту":/Failed to fetch|network/i.test(c)?"Нет интернета":"Не получилось: "+e.message;go()}}
+    aerr=/confirm/i.test(c)?"Почта не подтверждена. Открой письмо от Supabase (проверь «Спам») и нажми ссылку, потом войди":/over_email|8 seconds|rate|limit/i.test(c)?"Подожди минуту и попробуй снова":/invalid|credentials/i.test(c)?"Неверная почта или пароль":/already|registered|exists/i.test(c)?"Эта почта уже зарегистрирована. Нажми «Войти»":/rate|limit/i.test(c)?"Слишком много попыток, подожди минуту":/Failed to fetch|network/i.test(c)?"Нет интернета":"Не получилось: "+e.message;go()}}
 function logout(){clearTimeout(pushT);setAcct(null);liked=[];lists={};recent=[];save("liked",liked);save("lists",lists);save("recent",recent);dirty=false;try{localStorage.setItem("dirty","false")}catch(e){}acctOpen=false;sub=null;tab="home";go()}
 function acctHtml(){
   var h='<div class="top"><button class="back" data-a="back" aria-label="Назад">'+I.back+'</button><h1>Аккаунт</h1></div>';
