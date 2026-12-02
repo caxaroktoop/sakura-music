@@ -418,7 +418,7 @@ idbAll().then(function(rows){
   if(tab==="lib"&&!sub)go()}).catch(function(){});
 
 /* recent + accounts: Supabase (REST, no SDK). Fill SB.url / SB.key to turn cloud sync on. */
-var SB={url:"",key:""};
+var SB={url:"https://dvrmkywcdoolqkhruhba.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR2cm1reXdjZG9vbHFraHJ1aGJhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxODcwMTUsImV4cCI6MjExMTc2MzAxNX0.cKds1JmGmuc7Bvz3nUSKNlWSnmX267Cr8uc7tgzOfO4"};
 var sbOn=function(){return !!(SB.url&&SB.key)};
 function clean(t){return{id:t.id,name:t.name,artist:t.artist,img:t.img,url:t.url,year:t.year,preview:t.preview,arch:t.arch}}
 function remote(a){return (a||[]).filter(function(t){return String(t.id).charAt(0)!=="l"}).map(clean)}
