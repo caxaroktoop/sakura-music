@@ -221,8 +221,9 @@ nav .on svg{animation:tabp .4s var(--drawer)}
 /* vinyl sliding out from behind the cover (Threads-style track card) */
 .cw{position:relative;flex:none}
 .vin{position:absolute;z-index:0;top:50%;left:56%;width:92%;aspect-ratio:1;border-radius:50%;transform:translateY(-50%);
-  background:radial-gradient(circle,#c48a92 0 9%,#2a1822 9.5% 11%,transparent 11.5%),repeating-radial-gradient(circle,#1c1318 0 2px,#3a2c34 3px 4px);
+  background:repeating-radial-gradient(circle,#1c1318 0 2px,#3a2c34 3px 4px);
   box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.07);animation:slideout .9s var(--drawer) .25s both}
+.vin::before{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle,#150d12 0 4.5%,transparent 5%),var(--c,none) center/cover,#c48a92;box-shadow:0 0 0 3px #1c1318,0 0 0 4px rgba(255,255,255,.08)}
 .vin::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 18%,rgba(255,255,255,.09) 24%,transparent 30% 68%,rgba(255,255,255,.07) 74%,transparent 80%)}
 @keyframes slideout{from{left:6%;opacity:0}}
 @keyframes vrot{to{transform:translateY(-50%) rotate(360deg)}}
@@ -387,7 +388,7 @@ async function apiI(p){
   var one=async function(term,country,limit,extra){var j=await (await fetch(base+limit+"&country="+country+"&term="+encodeURIComponent(term)+(extra||""))).json();return (j.results||[]).filter(function(r){return r.previewUrl&&r.trackName}).map(map)};
   var uniq=function(a){var seen={};return a.filter(function(t){var k=t.name.toLowerCase()+"|"+(t.artist||"").toLowerCase();if(seen[t.id]||seen[k])return false;seen[t.id]=seen[k]=1;return true})};
   var none=function(){return[]};
-  if(p.search){var ex=p.art?"&attribute=artistTerm":"",lim=p.art?50:30;var r=await Promise.all([one(p.search,"US",lim,ex).catch(none),one(p.search,"RU",lim,ex).catch(none),ytSearch(p.search).catch(none)]);return uniq(r[0].concat(r[1]).concat(r[2]))}
+  if(p.search){var ex=p.art?"&attribute=artistTerm":"",lim=p.art?50:30;var r=await Promise.all([one(p.search,"US",lim,ex).catch(none),one(p.search,"RU",lim,ex).catch(none),p.art?Promise.resolve([]):ytSearch(p.search).catch(none)]);return uniq(r[0].concat(r[1]).concat(r[2]))}
   var era=p.era;
   if(era==="new")return ytFresh().catch(none);
   if(!era){
@@ -416,9 +417,9 @@ function row(t,i){var n=queue[qi]&&queue[qi].id==t.id,l=isLiked(t);
   return '<div class="row'+(n?" now":"")+'" data-i="'+i+'" role="button" tabindex="0"><div class="cv"><img src="'+esc(t.img||PH)+'" alt="" loading="lazy">'+EQ+'</div><div class="meta"><b>'+esc(t.name)+"</b><span>"+byline(t)+'</span></div><button class="ib'+(l?" on":"")+'" data-a="like" aria-label="Нравится">'+I.heart(l)+'</button>'+second+'</div>'}
 function rows(from){from=from||0;return shown.length?shown.slice(from).map(function(t,k){return row(t,k+from)}).join(""):'<div class="empty">Здесь пока пусто</div>'}
 function hero(t,i){var n=queue[qi]&&queue[qi].id==t.id;
-  return '<div class="row hero'+(n?" now":"")+'" data-i="'+i+'" role="button" tabindex="0"><div class="cw"><i class="vin"></i><img class="hcv" src="'+esc(t.img||PH)+'" alt=""></div><div class="hm"><b>'+esc(t.name)+'</b><span>'+byline(t)+'</span><div class="hplay">'+I.play+'</div></div></div>'}
+  return '<div class="row hero'+(n?" now":"")+'" data-i="'+i+'" role="button" tabindex="0"><div class="cw"><i class="vin" style="--c:url('+esc(JSON.stringify(t.img||PH))+')"></i><img class="hcv" src="'+esc(t.img||PH)+'" alt=""></div><div class="hm"><b>'+esc(t.name)+'</b><span>'+byline(t)+'</span><div class="hplay">'+I.play+'</div></div></div>'}
 function crate(t,i){var n=queue[qi]&&queue[qi].id==t.id;
-  return '<div class="row crate'+(n?" now":"")+'" data-i="'+i+'" role="button" tabindex="0"><div class="cw"><i class="vin"></i><div class="cv"><img src="'+esc(t.img||PH)+'" alt="" loading="lazy">'+EQ+'</div></div><b>'+esc(t.name)+'</b><span>'+esc(t.artist)+'</span></div>'}
+  return '<div class="row crate'+(n?" now":"")+'" data-i="'+i+'" role="button" tabindex="0"><div class="cw"><i class="vin" style="--c:url('+esc(JSON.stringify(t.img||PH))+')"></i><div class="cv"><img src="'+esc(t.img||PH)+'" alt="" loading="lazy">'+EQ+'</div></div><b>'+esc(t.name)+'</b><span>'+esc(t.artist)+'</span></div>'}
 function recentTiles(){var r=recent.slice(0,6);if(r.length<2||genre)return "";
   return '<div class="qgrid">'+r.map(function(t,k){return '<div class="qt" data-rc="'+k+'" role="button" tabindex="0"><img src="'+esc(t.img||PH)+'" alt=""><b>'+esc(t.name)+'</b></div>'}).join("")+'</div>'}
 function homeHtml(){
@@ -633,10 +634,13 @@ function ytClean(it){var sn=it.snippet,t=sn.title.replace(/&amp;/g,"&").replace(
   if(m.length>1){a=m[0];n=m.slice(1).join(" - ")}
   var th=sn.thumbnails||{},im=th.high||th.medium||th.default||{};
   return{id:"y"+it.id.videoId,name:n,artist:a,img:im.url||"",url:"",year:(sn.publishedAt||"").slice(0,4),yid:it.id.videoId,yonly:true}}
-var ytMem={};
+var ytMem={},ytQ=LS("ytq",0);
+function ytBlocked(){return ytQ&&Date.now()-ytQ<216e5}
 async function ytList(params,ck,ttl){
   if(ytMem[ck]&&Date.now()-ytMem[ck].t<ttl)return ytMem[ck].v;
+  if(ytBlocked())return [];
   var j=await (await fetch("https://www.googleapis.com/youtube/v3/search?"+new URLSearchParams(Object.assign({part:"snippet",type:"video",videoEmbeddable:"true",videoCategoryId:"10",maxResults:15,key:YTKEY},params)))).json();
+  if(j.error){if(/quota|rateLimit|403/i.test(JSON.stringify(j.error))){ytQ=Date.now();save("ytq",ytQ)}return []}
   var v=(j.items||[]).filter(function(x){return x.id&&x.id.videoId}).map(ytClean);ytMem[ck]={t:Date.now(),v:v};return v}
 function ytSearch(q){return ytList({q:q},"s:"+q,36e5)}
 async function ytFresh(){
@@ -672,7 +676,9 @@ function ytEnter(){ytMode=true;au.pause();document.querySelector("#full .art").c
 function ytLeave(){if(!ytMode)return;ytMode=false;ytPlaying=false;clearInterval(ytTick);try{yt&&yt.stopVideo&&yt.stopVideo()}catch(e){}document.querySelector("#full .art").classList.remove("yt")}
 async function ytFind(t){
   if(t.yid)return t.yid;var ck=t.name+"|"+(t.artist||"");if(ytCache[ck])return (t.yid=ytCache[ck]);
+  if(ytBlocked())return null;
   try{var j=await (await fetch("https://www.googleapis.com/youtube/v3/search?"+new URLSearchParams({part:"snippet",type:"video",videoEmbeddable:"true",videoCategoryId:"10",maxResults:5,q:t.name+" "+(t.artist||"")+" official audio",key:YTKEY}))).json();
+    if(j.error){if(/quota|rateLimit|403/i.test(JSON.stringify(j.error))){ytQ=Date.now();save("ytq",ytQ)}paint();return null}
     var it=j.items||[],nm=nrm(t.name);
     var m=it.filter(function(x){var tt=nrm(x.snippet.title);return tt.indexOf(nm)>-1&&!/(cover|remix|live|karaoke|reaction|slowed|sped)/i.test(x.snippet.title)})[0]||it[0];
     if(m&&m.id&&m.id.videoId){t.yid=m.id.videoId;ytCache[ck]=t.yid;save("ytc",ytCache);return t.yid}}catch(e){}
@@ -712,9 +718,9 @@ function paint(){
   var t=queue[qi];if(!t)return;
   $("#mini").hidden=false;
   $("#mini>img").src=t.img||PH;$("#mini b").textContent=t.name;$("#mini span").textContent=t.artist||"";
-  $("#full .art img").src=t.img||PH;$("#full h2").textContent=t.name;$("#full p").textContent=t.artist||"";
+  $("#full .art img").src=t.img||PH;$("#full .vin").style.setProperty("--c","url("+JSON.stringify(t.img||PH)+")");$("#full h2").textContent=t.name;$("#full p").textContent=t.artist||"";
   $("#fbg").style.backgroundImage=t.img?"url("+JSON.stringify(t.img)+")":"none";
-  var l=isLiked(t);$("#fl").innerHTML=I.heart(l);$("#fl").classList.toggle("on",l);$("#pnote").hidden=!t.preview;
+  var l=isLiked(t);$("#fl").innerHTML=I.heart(l);$("#fl").classList.toggle("on",l);$("#pnote").hidden=!t.preview;$("#pnote").textContent=ytBlocked()?"Лимит YouTube на сегодня закончился, играет отрывок 30 секунд":"Отрывок 30 секунд. Слушать полностью в Spotify ›";
   document.querySelectorAll(".row").forEach(function(el){var s=shown[el.dataset.i];el.classList.toggle("now",!!s&&s.id==t.id)});
   icons();
 }
