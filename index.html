@@ -241,10 +241,22 @@ nav .on svg{animation:tabp .4s var(--drawer)}
 #yt{display:none;width:100%;max-width:340px;aspect-ratio:1;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.07)}
 #yt iframe{width:100%;height:100%;border:0}
 .art.yt img{display:none}.art.yt #yt{display:block}
-#lyr{margin:2px 0 6px;min-height:92px;display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:left}
+/* Threads-style card: cover (or the YouTube window) with a vinyl peeking out behind it */
+.art{padding:8px 0}
+.aw{position:relative;width:74%;max-width:300px;max-height:100%;aspect-ratio:1;transform:translateX(-14%)}
+.aw .vin{left:52%;width:94%;z-index:0}
+.aw img{position:relative;z-index:1;width:100%;height:100%;max-width:none}
+.aw #yt{position:relative;z-index:1;width:100%;height:100%;max-width:none}
+.spin .aw .vin{animation:vrot 5s linear infinite}
+/* lyrics: smooth scrolling list, current line highlighted */
+#lyr{position:relative;height:clamp(120px,22vh,180px);margin:4px -4px 6px}
 #lyr[hidden]{display:none}
-#lyr p{font-size:15px;line-height:1.3;color:var(--soft);opacity:.55;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s var(--ease)}
-#lyr b{font-size:21px;line-height:1.25;font-weight:700;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;animation:rise .35s var(--drawer)}
+#lyl{height:100%;overflow-y:auto;scrollbar-width:none;padding:60px 4px;-webkit-mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);overscroll-behavior:contain}
+#lyl::-webkit-scrollbar{display:none}
+#lyl p{margin:0 0 10px;font-size:20px;line-height:1.3;font-weight:700;color:var(--ink);opacity:.32;transform-origin:left center;transform:scale(.92);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+#lyl p.on{opacity:1;transform:scale(1)}
+#lyl p.past{opacity:.5}
+@media (prefers-reduced-motion:reduce){.spin .aw .vin{animation:none}#lyl p{transition:none}}
 </style></head>
 <body>
 <div id="splash"><svg class="bl" viewBox="-300 -300 600 600"><defs><radialGradient id="sg" cx="0" cy="0" r="270" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d5708a"/><stop offset=".38" stop-color="#eba3b4"/><stop offset=".78" stop-color="#f8d9df"/><stop offset="1" stop-color="#fff1f3"/></radialGradient></defs><g transform="rotate(0)"><path class="pt" style="--k:0" d="M0 0 C-78 -62 -112 -190 -46 -268 L0 -236 L46 -268 C112 -190 78 -62 0 0 Z" fill="url(#sg)" stroke="#b86a7c" stroke-opacity=".28" stroke-width="3"/></g><g transform="rotate(72)"><path class="pt" style="--k:1" d="M0 0 C-78 -62 -112 -190 -46 -268 L0 -236 L46 -268 C112 -190 78 -62 0 0 Z" fill="url(#sg)" stroke="#b86a7c" stroke-opacity=".28" stroke-width="3"/></g><g transform="rotate(144)"><path class="pt" style="--k:2" d="M0 0 C-78 -62 -112 -190 -46 -268 L0 -236 L46 -268 C112 -190 78 -62 0 0 Z" fill="url(#sg)" stroke="#b86a7c" stroke-opacity=".28" stroke-width="3"/></g><g transform="rotate(216)"><path class="pt" style="--k:3" d="M0 0 C-78 -62 -112 -190 -46 -268 L0 -236 L46 -268 C112 -190 78 -62 0 0 Z" fill="url(#sg)" stroke="#b86a7c" stroke-opacity=".28" stroke-width="3"/></g><g transform="rotate(288)"><path class="pt" style="--k:4" d="M0 0 C-78 -62 -112 -190 -46 -268 L0 -236 L46 -268 C112 -190 78 -62 0 0 Z" fill="url(#sg)" stroke="#b86a7c" stroke-opacity=".28" stroke-width="3"/></g><g class="ctr"><circle r="34" fill="#8f3f58"/><circle r="22" fill="#6d2a43"/><g transform="rotate(11)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(56)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(101)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(146)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(191)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(236)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(281)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(326)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g></g></svg><div class="wm">Sakura<span>Music</span></div></div>
@@ -263,9 +275,9 @@ nav .on svg{animation:tabp .4s var(--drawer)}
 <nav><button data-t="home"></button><button data-t="search"></button><button data-t="lib"></button></nav>
 <div id="full"><div id="fbg"></div><div class="fin">
 <div class="fbar"><button id="fx" aria-label="Закрыть"></button><span>Сейчас играет</span><i></i></div>
-<div class="art"><img alt=""><div id="yt"><div id="ytp"></div></div></div>
+<div class="art"><div class="aw"><i class="vin"></i><img alt=""><div id="yt"><div id="ytp"></div></div></div></div>
 <div class="fmeta"><div><h2></h2><p></p></div><button id="fl" aria-label="Нравится"></button></div>
-<div id="lyr" hidden><p id="l0"></p><b id="l1"></b><p id="l2"></p></div>
+<div id="lyr" hidden><div id="lyl"></div></div>
 <button id="pnote" hidden>Отрывок 30 секунд. Слушать полностью в Spotify ›</button><input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Перемотка"><div class="tm"><span id="t1">0:00</span><span id="t2">0:00</span></div>
 <div class="ctl"><button class="sm" id="fa" aria-label="В плейлист"></button><button id="fp" aria-label="Назад"></button><button class="p" id="fpl" aria-label="Играть"></button><button id="fn" aria-label="Вперёд"></button><span class="sp"></span></div>
 </div></div>
@@ -600,16 +612,21 @@ function acctHtml(){
 /* synced lyrics (lrclib.net, free): shown as a karaoke-style line under the title */
 var LY=null,lyIdx=-2;
 function parseLrc(s){var o=[];String(s).split("\n").forEach(function(l){var m=l.match(/^\[(\d+):(\d+(?:\.\d+)?)\](.*)$/);if(m)o.push({t:+m[1]*60+ +m[2],x:m[3].trim()})});return o}
-function lyShow(i){lyIdx=i;var el=$("#lyr");if(!LY||!LY.length){el.hidden=true;return}el.hidden=false;
-  $("#l0").textContent=i>0?LY[i-1].x:"";$("#l1").textContent=i>=0?(LY[i].x||"♪"):"♪";$("#l2").textContent=LY[i+1]?LY[i+1].x:"";
-  var b=$("#l1");b.style.animation="none";void b.offsetWidth;b.style.animation=""}
+var lyTouch=0;
+function lyBuild(){var h="";LY.forEach(function(l,i){h+='<p data-i="'+i+'">'+esc(l.x||"♪")+'</p>'});$("#lyl").innerHTML=h;$("#lyl").scrollTop=0;$("#lyr").hidden=false;lyIdx=-2}
+function lyShow(i){lyIdx=i;var box=$("#lyl"),ps=box.children;
+  for(var k=0;k<ps.length;k++){ps[k].className=k===i?"on":(k<i?"past":"")}
+  var el=ps[Math.max(i,0)];if(el&&Date.now()-lyTouch>3000)box.scrollTo({top:el.offsetTop-box.clientHeight/2+el.clientHeight/2,behavior:"smooth"})}
+$("#lyl").addEventListener("touchstart",function(){lyTouch=Date.now()},{passive:true});
+$("#lyl").addEventListener("scroll",function(){if(!$("#lyr").hidden&&Date.now()-lyTouch<1500)lyTouch=Date.now()},{passive:true});
+$("#lyl").addEventListener("click",function(e){var p=e.target.closest("p");if(p&&LY){PL.currentTime=LY[+p.dataset.i].t;lyTouch=0}});
 async function lyLoad(t){LY=null;lyIdx=-2;$("#lyr").hidden=true;
   var q=(t.name+" "+(t.artist||"")).trim();
   try{var j=await (await fetch("https://lrclib.net/api/search?"+new URLSearchParams({q:q}))).json();
     if(queue[qi]!==t)return;
     var m=(j||[]).filter(function(x){return x.syncedLyrics})[0];
-    if(m){LY=parseLrc(m.syncedLyrics);if(LY.length)lyShow(-1);else LY=null}}catch(e){}}
-function lyTick(c){if(!LY)return;var i=-1;for(var k=0;k<LY.length;k++){if(LY[k].t<=c+.25)i=k;else break}if(i!==lyIdx)lyShow(i)}
+    if(m){LY=parseLrc(m.syncedLyrics);if(LY.length){lyBuild();lyShow(-1)}else LY=null}}catch(e){}}
+function lyTick(c){if(!LY)return;var i=-1;for(var k=0;k<LY.length;k++){if(LY[k].t<=c+.2)i=k;else break}if(i!==lyIdx)lyShow(i)}
 /* YouTube: search results + fresh uploads, played through the official embedded player */
 function ytClean(it){var sn=it.snippet,t=sn.title.replace(/&amp;/g,"&").replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/\s*[\(\[][^)\]]*(official|video|audio|lyric|visuali[sz]er|clip|hd|4k)[^)\]]*[\)\]]/ig,"").replace(/\s*\|.*$/,"").trim();
   var a=sn.channelTitle.replace(/\s*-\s*Topic$/i,"").replace(/VEVO$/i,"").trim(),n=t,m=t.split(/\s+[-\u2013\u2014]\s+/);
