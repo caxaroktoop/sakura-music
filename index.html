@@ -217,6 +217,24 @@ nav .on svg{animation:tabp .4s var(--drawer)}
 .lbox>b{display:block;font-size:22px;margin-bottom:14px}
 .lsw{display:block;width:100%;padding:14px;margin-top:6px;font-size:14px;color:var(--soft);text-align:center}
 @media (prefers-reduced-motion:reduce){#splash,#splash *,#login *,#view>*,.pop svg,nav .on svg,#mini{animation:none!important}.lp{display:none}}
+
+/* vinyl sliding out from behind the cover (Threads-style track card) */
+.cw{position:relative;flex:none}
+.vin{position:absolute;z-index:0;top:50%;left:56%;width:92%;aspect-ratio:1;border-radius:50%;transform:translateY(-50%);
+  background:radial-gradient(circle,#c48a92 0 9%,#2a1822 9.5% 11%,transparent 11.5%),repeating-radial-gradient(circle,#1c1318 0 2px,#3a2c34 3px 4px);
+  box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.07);animation:slideout .9s var(--drawer) .25s both}
+.vin::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 18%,rgba(255,255,255,.09) 24%,transparent 30% 68%,rgba(255,255,255,.07) 74%,transparent 80%)}
+@keyframes slideout{from{left:6%;opacity:0}}
+@keyframes vrot{to{transform:translateY(-50%) rotate(360deg)}}
+.spin .row.now .vin{animation:vrot 5s linear infinite}
+.row.hero .cw{width:112px;height:112px;margin-right:58px;z-index:1}
+.row.hero .hcv{position:relative;z-index:1;width:112px;height:112px}
+.row.hero .hm b{font-size:18px}
+.row.crate .cw{width:136px;height:136px}
+.row.crate{margin-right:44px}
+.row.crate .vin{left:46%;width:82%}
+.row.crate .cv{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.vin,.spin .row.now .vin{animation:none!important}}
 </style></head>
 <body>
 <div id="splash"><svg class="bl" viewBox="-300 -300 600 600"><defs><radialGradient id="sg" cx="0" cy="0" r="270" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d5708a"/><stop offset=".38" stop-color="#eba3b4"/><stop offset=".78" stop-color="#f8d9df"/><stop offset="1" stop-color="#fff1f3"/></radialGradient></defs><g transform="rotate(0)"><path class="pt" style="--k:0" d="M0 0 C-78 -62 -112 -190 -46 -268 L0 -236 L46 -268 C112 -190 78 -62 0 0 Z" fill="url(#sg)" stroke="#b86a7c" stroke-opacity=".28" stroke-width="3"/></g><g transform="rotate(72)"><path class="pt" style="--k:1" d="M0 0 C-78 -62 -112 -190 -46 -268 L0 -236 L46 -268 C112 -190 78 -62 0 0 Z" fill="url(#sg)" stroke="#b86a7c" stroke-opacity=".28" stroke-width="3"/></g><g transform="rotate(144)"><path class="pt" style="--k:2" d="M0 0 C-78 -62 -112 -190 -46 -268 L0 -236 L46 -268 C112 -190 78 -62 0 0 Z" fill="url(#sg)" stroke="#b86a7c" stroke-opacity=".28" stroke-width="3"/></g><g transform="rotate(216)"><path class="pt" style="--k:3" d="M0 0 C-78 -62 -112 -190 -46 -268 L0 -236 L46 -268 C112 -190 78 -62 0 0 Z" fill="url(#sg)" stroke="#b86a7c" stroke-opacity=".28" stroke-width="3"/></g><g transform="rotate(288)"><path class="pt" style="--k:4" d="M0 0 C-78 -62 -112 -190 -46 -268 L0 -236 L46 -268 C112 -190 78 -62 0 0 Z" fill="url(#sg)" stroke="#b86a7c" stroke-opacity=".28" stroke-width="3"/></g><g class="ctr"><circle r="34" fill="#8f3f58"/><circle r="22" fill="#6d2a43"/><g transform="rotate(11)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(56)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(101)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(146)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(191)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(236)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(281)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(326)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g></g></svg><div class="wm">Sakura<span>Music</span></div></div>
@@ -372,9 +390,9 @@ function row(t,i){var n=queue[qi]&&queue[qi].id==t.id,l=isLiked(t);
   return '<div class="row'+(n?" now":"")+'" data-i="'+i+'" role="button" tabindex="0"><div class="cv"><img src="'+esc(t.img||PH)+'" alt="" loading="lazy">'+EQ+'</div><div class="meta"><b>'+esc(t.name)+"</b><span>"+byline(t)+'</span></div><button class="ib'+(l?" on":"")+'" data-a="like" aria-label="Нравится">'+I.heart(l)+'</button>'+second+'</div>'}
 function rows(from){from=from||0;return shown.length?shown.slice(from).map(function(t,k){return row(t,k+from)}).join(""):'<div class="empty">Здесь пока пусто</div>'}
 function hero(t,i){var n=queue[qi]&&queue[qi].id==t.id;
-  return '<div class="row hero'+(n?" now":"")+'" data-i="'+i+'" role="button" tabindex="0"><img class="hcv" src="'+esc(t.img||PH)+'" alt=""><div class="hm"><b>'+esc(t.name)+'</b><span>'+byline(t)+'</span><div class="hplay">'+I.play+'</div></div></div>'}
+  return '<div class="row hero'+(n?" now":"")+'" data-i="'+i+'" role="button" tabindex="0"><div class="cw"><i class="vin"></i><img class="hcv" src="'+esc(t.img||PH)+'" alt=""></div><div class="hm"><b>'+esc(t.name)+'</b><span>'+byline(t)+'</span><div class="hplay">'+I.play+'</div></div></div>'}
 function crate(t,i){var n=queue[qi]&&queue[qi].id==t.id;
-  return '<div class="row crate'+(n?" now":"")+'" data-i="'+i+'" role="button" tabindex="0"><div class="cv"><img src="'+esc(t.img||PH)+'" alt="" loading="lazy">'+EQ+'</div><b>'+esc(t.name)+'</b><span>'+esc(t.artist)+'</span></div>'}
+  return '<div class="row crate'+(n?" now":"")+'" data-i="'+i+'" role="button" tabindex="0"><div class="cw"><i class="vin"></i><div class="cv"><img src="'+esc(t.img||PH)+'" alt="" loading="lazy">'+EQ+'</div></div><b>'+esc(t.name)+'</b><span>'+esc(t.artist)+'</span></div>'}
 function recentTiles(){var r=recent.slice(0,6);if(r.length<2||genre)return "";
   return '<div class="qgrid">'+r.map(function(t,k){return '<div class="qt" data-rc="'+k+'" role="button" tabindex="0"><img src="'+esc(t.img||PH)+'" alt=""><b>'+esc(t.name)+'</b></div>'}).join("")+'</div>'}
 function homeHtml(){
