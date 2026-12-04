@@ -235,6 +235,9 @@ nav .on svg{animation:tabp .4s var(--drawer)}
 .row.crate .vin{left:46%;width:82%}
 .row.crate .cv{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.vin,.spin .row.now .vin{animation:none!important}}
+.artists{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 8px;padding:0 16px 4px;scrollbar-width:none}
+.artists::-webkit-scrollbar{display:none}
+.artists button{flex:none;padding:12px 16px;border-radius:999px;background:var(--surf2);border:1px solid var(--line);font-size:14px;font-weight:600}
 </style></head>
 <body>
 <div id="splash"><svg class="bl" viewBox="-300 -300 600 600"><defs><radialGradient id="sg" cx="0" cy="0" r="270" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d5708a"/><stop offset=".38" stop-color="#eba3b4"/><stop offset=".78" stop-color="#f8d9df"/><stop offset="1" stop-color="#fff1f3"/></radialGradient></defs><g transform="rotate(0)"><path class="pt" style="--k:0" d="M0 0 C-78 -62 -112 -190 -46 -268 L0 -236 L46 -268 C112 -190 78 -62 0 0 Z" fill="url(#sg)" stroke="#b86a7c" stroke-opacity=".28" stroke-width="3"/></g><g transform="rotate(72)"><path class="pt" style="--k:1" d="M0 0 C-78 -62 -112 -190 -46 -268 L0 -236 L46 -268 C112 -190 78 -62 0 0 Z" fill="url(#sg)" stroke="#b86a7c" stroke-opacity=".28" stroke-width="3"/></g><g transform="rotate(144)"><path class="pt" style="--k:2" d="M0 0 C-78 -62 -112 -190 -46 -268 L0 -236 L46 -268 C112 -190 78 -62 0 0 Z" fill="url(#sg)" stroke="#b86a7c" stroke-opacity=".28" stroke-width="3"/></g><g transform="rotate(216)"><path class="pt" style="--k:3" d="M0 0 C-78 -62 -112 -190 -46 -268 L0 -236 L46 -268 C112 -190 78 -62 0 0 Z" fill="url(#sg)" stroke="#b86a7c" stroke-opacity=".28" stroke-width="3"/></g><g transform="rotate(288)"><path class="pt" style="--k:4" d="M0 0 C-78 -62 -112 -190 -46 -268 L0 -236 L46 -268 C112 -190 78 -62 0 0 Z" fill="url(#sg)" stroke="#b86a7c" stroke-opacity=".28" stroke-width="3"/></g><g class="ctr"><circle r="34" fill="#8f3f58"/><circle r="22" fill="#6d2a43"/><g transform="rotate(11)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(56)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(101)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(146)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(191)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(236)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(281)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g><g transform="rotate(326)"><path d="M0 -20 Q6 -62 0 -92" stroke="#f2c9a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-96" r="9" fill="#ffd9a8"/></g></g></svg><div class="wm">Sakura<span>Music</span></div></div>
@@ -317,6 +320,8 @@ var AERAS=[["","Популярное"],["10","1910-е"],["20","1920-е"],["30","
 var ARCH_Y={"10":[1910,1919],"20":[1920,1929],"30":[1930,1939],"40":[1940,1949],"50":[1950,1959]};
 function CH(){return src==="itunes"?ERAS:src==="archive"?AERAS:GEN}
 function srcChips(){return SRC.map(function(x){return '<button data-a="src" data-s="'+x[0]+'" class="'+(src===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")}
+var ARTISTS="Taylor Swift|Bad Bunny|Drake|The Weeknd|Ariana Grande|Justin Bieber|Ed Sheeran|Billie Eilish|Kanye West|Eminem|BTS|Bruno Mars|Travis Scott|Rihanna|Post Malone|Coldplay|J Balvin|Kendrick Lamar|Lana Del Rey|Juice WRLD|Imagine Dragons|Maroon 5|Dua Lipa|SZA|Ozuna|XXXTENTACION|David Guetta|Karol G|Rauw Alejandro|Nicki Minaj|Peso Pluma|Khalid|Daddy Yankee|Shawn Mendes|Maluma|Future|Lady Gaga|Beyoncé|Calvin Harris|Sam Smith|Adele|Chris Brown|Shakira|Harry Styles|One Direction|Doja Cat|Morgan Wallen|Metro Boomin|Lil Baby|Queen|21 Savage|Katy Perry|Olivia Rodrigo|Halsey|Sia|Sabrina Carpenter|Selena Gomez|Miley Cyrus|Arctic Monkeys|Linkin Park|Feid|Anuel AA|Arijit Singh|Gunna|Lil Uzi Vert|Charlie Puth|The Chainsmokers|Marshmello|J. Cole|Camila Cabello|Pitbull|Myke Towers|Kygo|Avicii|Tyler, The Creator|Mac Miller|Frank Ocean|Wiz Khalifa|Alan Walker|Pritam|Farruko|Young Thug|BLACKPINK|Playboi Carti|Kodak Black|Stray Kids|Luke Combs|Zach Bryan|Gracie Abrams|Chappell Roan|Teddy Swims|Benson Boone|Hozier|Fleetwood Mac|Red Hot Chili Peppers|Metallica|Nirvana|AC/DC".split("|"),artMode=false;
+function artistsBlock(){return '<div class="sec" style="margin-top:4px">Исполнители</div><div class="artists">'+ARTISTS.map(function(a){return '<button data-art="'+esc(a)+'">'+esc(a)+'</button>'}).join("")+'</div>'}
 function yearsBlock(){var h='<div class="sec" style="margin-top:4px">Жанры</div>';
   var el=src==="itunes"?ERAS:src==="archive"?AERAS:null;if(!el)return h;
   return '<div class="sec" style="margin-top:4px">Годы</div><div class="genres">'+el.slice(1).map(function(e,i){return '<button class="gcard t'+(i%5)+'" data-ch="'+e[0]+'" data-era="'+e[0]+'">'+e[1]+'</button>'}).join("")+'</div><div class="sec">Жанры</div>'}
@@ -362,7 +367,7 @@ async function apiI(p){
   var one=async function(term,country,limit,extra){var j=await (await fetch(base+limit+"&country="+country+"&term="+encodeURIComponent(term)+(extra||""))).json();return (j.results||[]).filter(function(r){return r.previewUrl&&r.trackName}).map(map)};
   var uniq=function(a){var seen={};return a.filter(function(t){var k=t.name.toLowerCase()+"|"+(t.artist||"").toLowerCase();if(seen[t.id]||seen[k])return false;seen[t.id]=seen[k]=1;return true})};
   var none=function(){return[]};
-  if(p.search){var r=await Promise.all([one(p.search,"US",30).catch(none),one(p.search,"RU",30).catch(none)]);return uniq(r[0].concat(r[1]))}
+  if(p.search){var ex=p.art?"&attribute=artistTerm":"",lim=p.art?50:30;var r=await Promise.all([one(p.search,"US",lim,ex).catch(none),one(p.search,"RU",lim,ex).catch(none)]);return uniq(r[0].concat(r[1]))}
   var era=p.era;
   if(!era){
     try{
@@ -417,8 +422,8 @@ function go(){
     v.innerHTML='<div class="bar"><div class="logo">'+I.flower+'Sakura<span>Music</span></div><button data-a="acct" class="me" aria-label="Аккаунт"'+(prof.av?' style="background-image:url('+esc(JSON.stringify(prof.av))+')"':'')+'>'+(prof.av?'':acct?esc((prof.name||acct.email).charAt(0).toUpperCase()):I.user)+'</button><button data-a="key" aria-label="Настройки">'+I.sliders+'</button></div><button class="sbtn" data-a="gosearch">'+I.search+'<span>Поиск музыки…</span></button><div class="chips">'+CH().map(function(g){return '<button data-g="'+g[0]+'" class="'+(g[0]===genre?"on":"")+'">'+g[1]+"</button>"}).join("")+'</div><div id="res">'+SK+'</div>';
     load(src==="itunes"||src==="archive"?{era:genre}:genre?{tags:genre,order:"popularity_week"}:{order:"popularity_week"},homeHtml);
   }else if(tab==="search"){
-    v.innerHTML='<div class="top"><h1>Поиск</h1></div><div class="chips">'+srcChips()+'</div><div class="search">'+I.search+'<input id="q" type="search" enterkeyhint="search" placeholder="Исполнитель или трек" value="'+esc(q)+'"></div><div id="res">'+(q?SK:yearsBlock()+'<div class="genres">'+BROWSE.map(function(b,i){return '<button class="gcard t'+((i+2)%5)+'" data-ch="'+esc(b[0].charAt(0))+'" data-q="'+esc(b[1])+'">'+esc(b[0])+'</button>'}).join("")+'</div>')+"</div>";
-    if(q)load({search:q},function(){return shown.length?rows():'<div class="empty">Ничего не найдено по запросу «'+esc(q)+'»</div>'});
+    v.innerHTML='<div class="top"><h1>Поиск</h1></div><div class="chips">'+srcChips()+'</div><div class="search">'+I.search+'<input id="q" type="search" enterkeyhint="search" placeholder="Исполнитель или трек" value="'+esc(q)+'"></div><div id="res">'+(q?SK:(src==="itunes"?artistsBlock():"")+yearsBlock()+'<div class="genres">'+BROWSE.map(function(b,i){return '<button class="gcard t'+((i+2)%5)+'" data-ch="'+esc(b[0].charAt(0))+'" data-q="'+esc(b[1])+'">'+esc(b[0])+'</button>'}).join("")+'</div>')+"</div>";
+    if(q)load({search:q,art:artMode},function(){return shown.length?rows():'<div class="empty">Ничего не найдено по запросу «'+esc(q)+'»</div>'});
   }else{
     v.innerHTML='<div class="top"><h1>Моя медиатека</h1></div>'
       +'<div class="item" role="button" tabindex="0" data-a="open" data-n="__liked"><div class="cov liked">'+I.heart(true)+'</div><div class="meta"><b>Любимое</b><span>Плейлист • '+pl(liked.length)+'</span></div></div>'
@@ -448,7 +453,8 @@ function addSheet(t){
 }
 $("#view").onclick=function(e){
   var g=e.target.closest("[data-g]");if(g){genre=g.dataset.g;go();return}
-  var c=e.target.closest("[data-q]");if(c){q=c.dataset.q;go();return}
+  var ar=e.target.closest("[data-art]");if(ar){q=ar.dataset.art;artMode=true;go();return}
+  var c=e.target.closest("[data-q]");if(c){q=c.dataset.q;artMode=false;go();return}
   var er=e.target.closest("[data-era]");if(er){genre=er.dataset.era;tab="home";sub=null;go();return}
   var rc=e.target.closest("[data-rc]");if(rc){queue=recent.slice();play(+rc.dataset.rc);return}
   var a=e.target.closest("[data-a]"),r=e.target.closest(".row");
@@ -472,7 +478,7 @@ $("#view").onclick=function(e){
     return}
   if(r){queue=shown.slice();play(+r.dataset.i)}
 };
-$("#view").addEventListener("keydown",function(e){if(e.target.id==="q"&&e.key==="Enter"){q=e.target.value.trim();go();return}
+$("#view").addEventListener("keydown",function(e){if(e.target.id==="q"&&e.key==="Enter"){q=e.target.value.trim();artMode=false;go();return}
   if(e.key==="Enter"&&(e.target.id==="em"||e.target.id==="pw")){doAuth($("#login").hidden?"login":lmode);return}
   if((e.key==="Enter"||e.key===" ")&&e.target.getAttribute&&e.target.getAttribute("role")==="button"){e.preventDefault();e.target.click()}});
 document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){tab=b.dataset.t;sub=null;setupOpen=false;acctOpen=false;go()}});
